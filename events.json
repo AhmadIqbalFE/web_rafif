@@ -1,0 +1,142 @@
+{
+ "updated": "2026-12-03",
+ "catatan": "Daftar kejadian Bogor Tengah. jenis: longsor | banjir | angin. kel boleh kosong bila kelurahan tidak disebut. Tambahkan entri baru di paling atas, lalu ubah updated.",
+ "events": [
+  {
+   "tgl": "29 Nov 2026",
+   "kel": "Paledang",
+   "jenis": "longsor",
+   "ket": "Longsor di Kampung Pulo Empang RT 04/RW 05, mengancam rumah dan kios; pohon tumbang juga tercatat di Paledang",
+   "sumber": "BPBD via IDN Times",
+   "url": "https://www.idntimes.com/news/indonesia/pohon-tumbang-dan-tanah-longsor-terjadi-di-bogor-akibat-hujan-deras-00-sk545-r8q0bt"
+  },
+  {
+   "tgl": "29 Nov 2026",
+   "kel": "Sempur",
+   "jenis": "angin",
+   "ket": "Pohon tumbang menimpa kafe di Sempur dan di Lebak Kantin; korban luka (3 orang menurut KlikBogor, jumlah bervariasi antar-media)",
+   "sumber": "BPBD via KlikBogor",
+   "url": "https://klikbogor.id/hujan-deras-6-pohon-tumbang-di-kota-bogor-3-orang-terluka/"
+  },
+  {
+   "tgl": "29 Nov 2026",
+   "kel": "Tegallega",
+   "jenis": "angin",
+   "ket": "Pohon tumbang (pete cina), ditangani BPBD",
+   "sumber": "BPBD via KlikBogor",
+   "url": "https://klikbogor.id/hujan-deras-6-pohon-tumbang-di-kota-bogor-3-orang-terluka/"
+  },
+  {
+   "tgl": "22 Nov 2026",
+   "kel": "Kebon Kalapa",
+   "jenis": "longsor",
+   "ket": "Longsor di Veteran Gang Barjo RT 002/RW 002 (±3 m × 7 m), ditutup terpal sementara. Pohon ketapang tumbang di kawasan Kota Paris",
+   "sumber": "BPBD via IDN Times",
+   "url": "https://www.idntimes.com/news/indonesia/dampak-hujan-deras-landa-kota-bogor-6-pohon-tumbang-hingga-longsor-00-sk545-js09n4"
+  },
+  {
+   "tgl": "22 Nov 2026",
+   "kel": "Cibogor",
+   "jenis": "angin",
+   "ket": "Pohon mindi tumbang menimpa bus BisKita di depan Stasiun Bogor dan menutup jalan",
+   "sumber": "BPBD via IDN Times",
+   "url": "https://www.idntimes.com/news/indonesia/dampak-hujan-deras-landa-kota-bogor-6-pohon-tumbang-hingga-longsor-00-sk545-js09n4"
+  },
+  {
+   "tgl": "22 Nov 2026",
+   "kel": "Paledang",
+   "jenis": "angin",
+   "ket": "Pohon tumbang di Jl. Paledang No. 41 menimpa area kafe",
+   "sumber": "BPBD via IDN Times",
+   "url": "https://www.idntimes.com/news/indonesia/dampak-hujan-deras-landa-kota-bogor-6-pohon-tumbang-hingga-longsor-00-sk545-js09n4"
+  },
+  {
+   "tgl": "22 Nov 2026",
+   "kel": "Babakan",
+   "jenis": "angin",
+   "ket": "Pohon trembesi tumbang di Jl. Cikuray, menutup jalan",
+   "sumber": "BPBD via IDN Times",
+   "url": "https://www.idntimes.com/news/indonesia/dampak-hujan-deras-landa-kota-bogor-6-pohon-tumbang-hingga-longsor-00-sk545-js09n4"
+  },
+  {
+   "tgl": "15 Nov 2026",
+   "kel": "Cibogor",
+   "jenis": "angin",
+   "ket": "Rumah roboh di Kampung Ciwaringin Tanah Sewa saat hujan deras dan angin; penghuni mengungsi. Artikel menulis tahun 2025, tetapi hari Minggu dan alamat tautan menunjukkan 2026",
+   "sumber": "BPBD via Radar Bogor",
+   "url": "https://radarbogor.jawapos.com/kota-bogor/2611160041/diterjang-hujan-deras-dan-angin-kencang-rumah-warga-di-bogor-tengah-ambruk"
+  },
+  {
+   "tgl": "1 Okt 2026",
+   "kel": "Pabaton",
+   "jenis": "angin",
+   "ket": "Pohon tumbang di Jl. Sawojajar menutup jalan (hujan disertai angin kencang)",
+   "sumber": "BPBD via Pojok Bogor",
+   "url": "https://bogor.pojoksatu.id/kota-bogor/pohon-tumbang-di-sawojajar-bogor-tutup-jalan-data-kota-catat-201-kejadian-dalam-setahun"
+  },
+  {
+   "tgl": "19 Apr 2026",
+   "kel": "",
+   "jenis": "longsor",
+   "ket": "Tebing ±4 m longsor menimpa rumah warga; penghuni mengungsi. Kelurahan tidak disebut",
+   "sumber": "BPBD via detik",
+   "url": "https://news.detik.com/berita/d-8452354/17-titik-di-bogor-diterjang-longsor-dan-pohon-tumbang-akibat-hujan-deras"
+  },
+  {
+   "tgl": "15 Apr 2026",
+   "kel": "Cibogor",
+   "jenis": "longsor",
+   "ket": "Satu dari 3 longsor di Bogor Tengah hari itu",
+   "sumber": "BPBD via Bogor-Kita",
+   "url": "https://bogor-kita.com/bpbd-catat-16-kejadian-bencana-di-kota-bogor-didominasi-pohon-tumbang/"
+  },
+  {
+   "tgl": "15 Apr 2026",
+   "kel": "Tegallega",
+   "jenis": "longsor",
+   "ket": "Satu dari 3 longsor di Bogor Tengah hari itu (lokasi ketiga disebut media “Kebonpedes”, tidak ada di daftar kelurahan Bogor Tengah)",
+   "sumber": "BPBD via Bogor-Kita",
+   "url": "https://bogor-kita.com/bpbd-catat-16-kejadian-bencana-di-kota-bogor-didominasi-pohon-tumbang/"
+  },
+  {
+   "tgl": "27 Okt 2025",
+   "kel": "Tegallega",
+   "jenis": "banjir",
+   "ket": "Banjir lintasan di Babakan Fakultas RT 03/RW 05",
+   "sumber": "BPBD via detik",
+   "url": "https://news.detik.com/berita/d-8181186/tebing-di-bondongan-bogor-longsor-imbas-hujan-deras-12-rumah-terdampak"
+  },
+  {
+   "tgl": "27 Okt 2025",
+   "kel": "Tegallega",
+   "jenis": "angin",
+   "ket": "Atap rumah ambruk di RW 06",
+   "sumber": "BPBD via detik",
+   "url": "https://news.detik.com/berita/d-8181186/tebing-di-bondongan-bogor-longsor-imbas-hujan-deras-12-rumah-terdampak"
+  },
+  {
+   "tgl": "20 Agu 2025",
+   "kel": "",
+   "jenis": "longsor",
+   "ket": "Tembok penahan tanah ambrol dan menutup tangga akses warga; tidak ada korban. Kelurahan tidak disebut",
+   "sumber": "BPBD via detik",
+   "url": "https://news.detik.com/berita/d-8070979/tanah-longsor-hingga-rumah-ambruk-akibat-hujan-deras-di-bogor"
+  },
+  {
+   "tgl": "3 Mar 2025",
+   "kel": "Babakan Pasar",
+   "jenis": "longsor",
+   "ket": "4 rumah rusak berat, 21 jiwa terdampak, 21 mengungsi",
+   "sumber": "BPBD Jabar via Kompas",
+   "url": "https://regional.kompas.com/read/2025/03/04/100443378/banjir-dan-longsor-di-bogor-rusak-sejumlah-rumah?page=all"
+  },
+  {
+   "tgl": "Akhir 2023",
+   "kel": "Cibogor",
+   "jenis": "longsor",
+   "ket": "Korban longsor mendapat hunian sementara dari Pemkot",
+   "sumber": "Pemkot Bogor via Antara",
+   "url": "https://jabar.antaranews.com/berita/481935/pemkot-bogor-siapkan-hunian-sementara-untuk-korban-bencana-longsor"
+  }
+ ]
+}
