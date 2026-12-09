@@ -25,9 +25,13 @@ nav a{color:#cfe0ff;text-decoration:none;padding:14px 12px;font-size:.92rem;whit
 nav a:hover,nav a.on{color:#fff;border-bottom-color:var(--yellow)}
 
 /* hero */
-.hero{background:linear-gradient(180deg,#0e2250 0%,#1d3f84 55%,#2a5aa8 100%);color:#fff;padding:46px 0 70px;position:relative;overflow:hidden}
+.hero{--hero-img:url("https://commons.wikimedia.org/wiki/Special:FilePath/Tugu_Kujang_Bogor.jpg?width=1000");background:linear-gradient(180deg,rgba(10,26,66,.80) 0%,rgba(10,26,66,.22) 32%,rgba(10,26,66,.30) 55%,rgba(10,26,66,.90) 100%),var(--hero-img) 50% 22%/cover no-repeat,#0e2250;color:#fff;padding:40px 0 84px;position:relative;overflow:hidden}
+.hero .wrap{display:flex;flex-direction:column;min-height:min(78vh,600px)}
+.hero .wrap>p:first-of-type{margin-top:auto}
+.hero .credit{position:relative;z-index:1;margin:14px 0 0;font-size:.7rem;color:#e3ebfb;opacity:.9}.hero .credit a{color:#fff}.hero .cd{display:none}@media(min-width:760px){.hero .cm{display:none}.hero .cd{display:inline}}
+@media(min-width:760px){.hero{--hero-img:url("https://commons.wikimedia.org/wiki/Special:FilePath/Tugu_Kujang%2C_the_landmark_of_the_rain_city%3B_Bogor.jpg?width=1800");background-position:center,50% 45%,0 0}.hero .wrap{min-height:440px}}
 .hero:after{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(105deg,#ffffff12 0 2px,transparent 2px 26px);pointer-events:none}
+  none;pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
 .hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:0;color:#ff4b4b;text-shadow:0 3px 0 #fff,0 5px 12px #0006;letter-spacing:.5px}
 .hero h1 small{display:block;font-size:.5em;margin-top:6px;background:var(--lime);color:#14391a;display:inline-block;padding:4px 18px;border-radius:14px;text-shadow:none}
@@ -53,6 +57,7 @@ nav a:hover,nav a.on{color:#fff;border-bottom-color:var(--yellow)}
 .day .v{font-size:1.35rem;font-weight:800;color:var(--navy2)}
 .day small{color:var(--muted);display:block}
 .note{font-size:.82rem;color:var(--muted);margin-top:10px;grid-column:1/-1}
+.wx-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}.wx-refresh{background:var(--navy2);color:#fff;border:0;border-radius:9px;padding:8px 13px;font:inherit;font-weight:700;cursor:pointer}.wx-refresh:disabled{opacity:.6;cursor:wait}.wx-meta{display:block;margin-top:5px;color:var(--muted)}
 
 /* sections */
 section{padding:54px 0}
@@ -115,6 +120,10 @@ th{background:#eaf1ff;color:var(--navy)}
 .tl .ev b{color:var(--navy)}
 
 /* checklist */
+.yn{display:flex;gap:10px;margin-top:9px}
+.yn-option{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:7px 14px;background:#fff;cursor:pointer}
+.yn-option input{width:16px;height:16px;accent-color:var(--navy2)}
+.q .src{display:block;margin-top:7px}
 .prog{height:16px;background:#dfe7f6;border-radius:99px;overflow:hidden;margin:6px 0 4px}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--green));transition:width .3s}
 .cl label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;border-bottom:1px dashed var(--line)}
@@ -156,9 +165,9 @@ footer h4{color:#fff;margin:0 0 8px}
 <a href="#profil">Profil</a><a href="#bencana">Bencana</a><a href="#peta">Peta</a><a href="#panduan">Panduan</a><a href="#siap">Cek Kesiapan</a><a href="#kearifan">Kearifan Lokal</a><a href="#game">Game</a><a href="#cuaca">Cuaca</a><a href="#sumber">Sumber</a></div></nav>
 <header class="hero"><div class="wrap"><h1>Waspada<br><small>Kecamatan Bogor Tengah, Kota Bogor</small></h1>
 <p>Media edukasi kesiapsiagaan bencana untuk warga 11 kelurahan di Bogor Tengah: profil wilayah, potensi bencana, peta, panduan tindakan, checklist kesiapan, dan permainan edukasi. Setiap data mencantumkan sumber dan tahunnya.</p>
-<div class="cta"><a class="btn y" href="#peta">Buka Peta</a><a class="btn o" href="#siap">Cek Kesiapan Keluarga</a></div></div></header>
+<div class="cta"><a class="btn y" href="#peta">Buka Peta</a><a class="btn o" href="#siap">Cek Kesiapan Keluarga</a></div><p class="credit">Foto: Tugu Kujang, Kota Bogor, via <a href="https://commons.wikimedia.org/wiki/Category:Tugu_Kujang" target="_blank" rel="noopener">Wikimedia Commons</a> (<span class="cm">Ardy Suckier</span><span class="cd">Disundarideket</span>), disunting.</p></div></header>
 <div class="wrap wx" id="cuaca"><div class="wxcard"><div class="wxlevel" id="wxlevel"><h3>Prakiraan 3 hari</h3><div class="big" id="wxbig">Memuat…</div><p id="wxtxt"></p></div><div class="wxdays" id="wxdays"></div>
-<div class="note">Kelurahan: <select id="wxk"></select> <span id="wxsrc"></span> Peringatan dini resmi: <a href="https://www.bmkg.go.id" target="_blank" rel="noopener">BMKG</a>. Berita 2 Des 2026: <a href="https://www.idntimes.com/news/indonesia/peringatan-curah-hujan-tinggi-di-indonesia-hingga-10-desember-2026-00-phckt-zp337n" target="_blank" rel="noopener">peringatan curah hujan tinggi hingga 10 Des 2026</a> (judul berita; cek rinciannya di BMKG).</div></div></div>
+<div class="note"><div class="wx-controls">Kelurahan: <select id="wxk"></select> <button class="wx-refresh" id="wxrefresh" type="button">↻ Perbarui prakiraan</button></div><span id="wxsrc">Sumber data: BMKG.</span><span class="wx-meta" id="wxupdated">Waktu akses: menunggu data.</span><span class="wx-meta">Data ini merupakan prakiraan, bukan pengukuran hujan aktual. Pembaruan mengikuti ketersediaan data BMKG. <a href="https://data.bmkg.go.id/prakiraan-cuaca/" target="_blank" rel="noopener">Lihat layanan prakiraan BMKG</a>.</span></div></div></div>
 
 <section id="profil"><div class="wrap"><h2>Profil Bogor Tengah</h2><p class="lead">Kecamatan terkecil di Kota Bogor dan terpadat: ruang yang sempit dan bangunan yang rapat membuat satu kejadian cepat berdampak ke banyak orang.</p>
 <div class="grid g4" id="stats"></div><div class="grid g2" style="margin-top:18px">
@@ -172,24 +181,24 @@ footer h4{color:#fff;margin:0 0 8px}
 <p class="src">Konteks kota: BPBD Kota Bogor mencatat 853 kejadian bencana sepanjang 2024 (RKPD Kota Bogor 2026, dikutip Pojok Bogor) dan 271 longsor dari 1.011 bencana pada 2023 (dikutip kajian IPB). Angka itu se-Kota Bogor, bukan kecamatan. Daftar di atas adalah kejadian yang saya temukan di berita dan laporan BPBD, bukan daftar lengkap; kejadian bisa bertambah. Data resmi terbaru: bpbd.kotabogor.go.id.</p>
 <h3 style="margin-top:28px;color:var(--navy)">Berita terbaru <small id="btu"></small></h3><p class="src">Judul dan tautan diambil otomatis dari Google News lewat server.py. Belum diverifikasi dan bisa mencakup wilayah lain. Masukkan ke daftar kejadian (events.json) hanya setelah dicek.</p><ul id="bt"><li>Memuat…</li></ul></div></section>
 
-<section id="peta"><div class="wrap"><h2>Peta Zona Rawan dan Titik Bencana</h2><p class="lead">Warna zona adalah indeks bahaya resmi InaRISK BNPB (resolusi sekitar 100 m, skala nasional). Klik peta untuk membaca nilai indeks di titik itu. Titik bulat adalah kejadian yang pernah dilaporkan (2023–2026), diletakkan di pusat kelurahan karena laporan BPBD hanya sampai RT/RW. Batas kecamatan dan kelurahan dari OpenStreetMap. Perlu internet.</p>
-<div class="filters" id="zonab"></div><label class="pn">Transparansi zona <input type="range" id="opc" min="15" max="90" value="55" style="width:160px"></label>
+<section id="peta"><div class="wrap"><h2>Peta Zona Bahaya dan Batas Kecamatan</h2><p class="lead">Peta menampilkan zona indikatif banjir, longsor, serta riwayat pohon tumbang/angin di Bogor Tengah. Batas kecamatan ditampilkan sebagai garis administrasi. Area berwarna merupakan gambaran kerawanan, bukan batas resmi per rumah. Klik zona untuk melihat dasar kajian atau berita.</p>
+<div class="filters" id="zonab"></div>
 <div class="filters" id="filters"></div><div id="map"></div><p class="src" id="mapst">Memuat peta…</p>
-<div class="legend"><span><i class="dot" style="background:#12306b"></i>Batas kecamatan</span><span><i class="dot" style="background:#d62828"></i>Kejadian longsor</span><span><i class="dot" style="background:#1c6fd1"></i>Kejadian banjir</span><span><i class="dot" style="background:#f08a00"></i>Pohon tumbang, angin, rumah roboh</span><span>Warna zona: lihat <a href="https://inarisk.bnpb.go.id" target="_blank" rel="noopener">legenda resmi InaRISK</a></span></div>
-<p class="src">Zona InaRISK adalah hasil model nasional BNPB, bukan survei per rumah, sehingga bisa berbeda dari kondisi lapangan. Titik kejadian menunjukkan apa yang sudah terjadi. Keduanya saling melengkapi dan bukan penilaian resmi risiko; untuk keputusan membangun atau pindah, tanyakan ke BPBD atau dinas teknis. Ukuran titik menunjukkan jumlah kejadian di kelurahan itu, dan titik berjenis berbeda digeser sedikit agar tidak bertumpuk.</p></div></section>
+<div class="legend"><span><i class="dot" style="background:#12306b"></i>Batas kecamatan</span><span><i class="dot" style="background:#1c6fd1"></i>Indikasi kerawanan banjir</span><span><i class="dot" style="background:#d62828"></i>Indikasi kerentanan longsor</span><span><i class="dot" style="background:#e87500"></i>Riwayat pohon tumbang/angin</span></div>
+<p class="src">Zona banjir mengacu pada dokumen kerentanan banjir Kota Bogor dan riwayat banjir lintasan di Tegallega. Zona longsor mengacu pada kajian dan laporan pemeriksaan gerakan tanah. Zona pohon tumbang/angin menunjukkan area riwayat kejadian yang diberitakan. Poligon zona bersifat indikatif, bukan batas resmi risiko per rumah; untuk keputusan keselamatan dan tata ruang, ikuti peta resmi BPBD/BNPB.</p></div></section>
 
-<section id="panduan" class="alt"><div class="wrap"><h2>Panduan Sebelum, Saat, dan Setelah</h2><p class="lead">Pilih jenis bencana, lalu tahapannya.</p>
-<div class="filters" id="pj"></div><div class="tabs" id="tabs"><button class="tab on" data-p="sebelum">Sebelum</button><button class="tab" data-p="saat">Saat</button><button class="tab" data-p="setelah">Setelah</button></div><ol class="steps sebelum" id="steps"></ol>
+<section id="panduan" class="alt"><div class="wrap"><h2>Panduan Pra Bencana, Saat Bencana, dan Pascabencana</h2><p class="lead">Pilih jenis bencana, lalu tahapannya.</p>
+<div class="filters" id="pj"></div><div class="tabs" id="tabs"><button class="tab on" data-p="sebelum">Pra Bencana</button><button class="tab" data-p="saat">Saat Bencana</button><button class="tab" data-p="setelah">Pascabencana</button></div><ol class="steps sebelum" id="steps"></ol>
 <div class="tip">Darurat: 112 (nasional). BPBD Kota Bogor: (0251) 7596006.</div></div></section>
 
-<section id="siap"><div class="wrap"><h2>Checklist Kesiapsiagaan</h2><p class="lead">Centang yang sesuai dengan kondisi Anda. Pernyataan ✅ menambah skor, pernyataan ⚠️ (risiko atau kekurangan) mengurangi skor. Skor terhitung otomatis dan tersimpan di peramban ini.</p>
+<section id="siap"><div class="wrap"><h2>Checklist Kesiapsiagaan</h2><p class="lead">Pilih Ya atau Tidak untuk setiap pernyataan. Jawaban Ya pada kondisi kesiapan menambah skor, sedangkan Ya pada kondisi risiko menunjukkan hal yang perlu ditangani. Skor terhitung otomatis dan tersimpan di peramban ini.</p>
 <div class="grid g2"><div class="card"><div class="cl" id="cl"></div><button class="btn" style="background:#e6efff;margin-top:12px" id="reset">Atur ulang</button></div>
 <div class="card"><div class="res rd" id="res"><div class="sc" id="pct">50%</div><div id="cat">Netral</div></div><div class="prog"><i id="pbar"></i></div>
 <p id="cnt" class="src"></p><b>Rekomendasi</b><ul id="rec"></ul>
 <div class="pn">Bobot ✅ <input type="number" id="wp" min="1" max="100" value="10"> Bobot ⚠️ <input type="number" id="wn" min="1" max="100" value="10"></div>
 <p class="src">Skor = Σ(✅ dicentang × bobot) − Σ(⚠️ dicentang × bobot). Persentase = (skor − skor minimum) ÷ (skor maksimum − skor minimum) × 100, dengan minimum = semua ⚠️ dicentang dan maksimum = semua ✅ dicentang, sehingga selalu 0–100%. Bila tidak ada yang dicentang, nilai awal netral (50% jika jumlah ✅ dan ⚠️ sama). Merah &lt;40%, kuning 40–69%, hijau ≥70%. Ini alat evaluasi edukatif, bukan penilaian resmi tingkat risiko.</p></div></div></div></section>
 
-<section id="kearifan" class="alt"><div class="wrap"><h2>Kearifan Lokal</h2><p class="lead">Hanya praktik yang punya sumber yang ditandai terverifikasi. Sisanya adalah topik yang layak digali lewat wawancara RT/RW, lurah, dan tokoh masyarakat sebelum dipublikasikan sebagai tradisi setempat.</p><div class="grid g3" id="kl"></div></div></section>
+<section id="kearifan" class="alt"><div class="wrap"><h2>Kearifan Lokal</h2><p class="lead">Berikut contoh nilai dan praktik kearifan lokal Sunda yang dapat mendukung kesiapsiagaan bencana dan kepedulian terhadap lingkungan.</p><div class="grid g3" id="kl"></div></div></section>
 
 <section id="game"><div class="wrap"><h2>Permainan Edukasi</h2><div class="filters" id="gj"></div><div id="gb"></div></div></section>
 
@@ -197,6 +206,7 @@ footer h4{color:#fff;margin:0 0 8px}
 <p class="src">Situs ini tidak terhubung ke API BNPB, BMKG, atau BPBD. Data yang dimuat langsung saat halaman dibuka: zona bahaya (InaRISK BNPB), prakiraan cuaca (BMKG lewat server.py, cadangan Open-Meteo), batas kelurahan (OpenStreetMap), dan judul berita (Google News lewat server.py). Daftar kejadian dibaca dari events.json yang diperbarui setelah berita dicek. Konten tidak menggantikan arahan petugas.</p></div></section>
 <footer><div class="wrap"><h4>Waspada Bencana Bogor Tengah</h4>Situs edukasi kesiapsiagaan. Utamakan keselamatan jiwa dan ikuti arahan BPBD, BMKG, dan petugas di lapangan.</div></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/esri-leaflet@3.0.14/dist/esri-leaflet.js"></script>
 <script>
 function $(i){return document.getElementById(i)}
 function E(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -232,41 +242,117 @@ function sp(){var o=$("steps");o.className="steps "+pp;o.innerHTML="";PJ[pj][pp]
 Object.keys(PJ).forEach(function(k){var b=E("button","fbtn",k);b.onclick=function(){pj=k;sp()};$("pj").appendChild(b)});
 $("tabs").onclick=function(e){var b=e.target.closest(".tab");if(b){pp=b.dataset.p;sp()}};sp();
 
-/* peta: zona bahaya resmi InaRISK, batas OSM, titik kejadian */
-function nm(s){return(s||"").toLowerCase().replace(/kelurahan|kel\./g,"").replace(/[^a-z]/g,"").replace("kelapa","kalapa").replace("tegalega","tegallega")}
+/* peta: batas administrasi dan zona indikatif berbasis kajian/riwayat kejadian */
 function st(t){$("mapst").textContent=t}
-var LY={},KL={},IB="https://gis.bnpb.go.id/server/rest/services/inarisk/",IN={longsor:["layer_bahaya_tanah_longsor","layer_bahaya_tanah_longsor","longsor"],banjir:["layer_bahaya_banjir","index_bahaya_banjir","banjir"]},IM="longsor",IR=null,OP=.55;
-if(window.L){var map=L.map("map").setView([-6.595,106.797],15);map.createPane("zona").style.zIndex=350;L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap · Zona bahaya: InaRISK BNPB"}).addTo(map);
- function irUrl(){var b=map.getBounds(),a=L.CRS.EPSG3857.project(b.getSouthWest()),c=L.CRS.EPSG3857.project(b.getNorthEast()),z=map.getSize(),d=IN[IM];return IB+d[0]+"/ImageServer/exportImage?bbox="+[a.x,a.y,c.x,c.y].join(",")+"&bboxSR=3857&imageSR=3857&size="+z.x+","+z.y+"&format=png32&renderingRule="+encodeURIComponent(JSON.stringify({rasterFunction:d[1]}))+"&f=image"}
- function irShow(){if(!IM){if(IR){map.removeLayer(IR);IR=null}return}var b=map.getBounds(),u=irUrl();if(IR){IR.setUrl(u);IR.setBounds(b)}else{IR=L.imageOverlay(u,b,{opacity:OP,pane:"zona",interactive:false}).addTo(map);IR.on("error",function(){st("Zona InaRISK tidak dapat dimuat sekarang (periksa internet atau layanan BNPB). Zona resmi bisa dilihat langsung di inarisk.bnpb.go.id.")})}}
- map.on("moveend",irShow);
- var zb={};[["longsor","Zona bahaya longsor"],["banjir","Zona bahaya banjir"],["","Tanpa zona"]].forEach(function(l){var b=E("button","fbtn"+(IM===l[0]?" on":""),l[1]);zb[l[0]]=b;b.onclick=function(){IM=l[0];for(var k in zb)zb[k].classList.toggle("on",k===IM);irShow()};$("zonab").appendChild(b)});
- $("opc").oninput=function(){OP=this.value/100;if(IR)IR.setOpacity(OP)};
- [["batas","Batas kecamatan"],["kel","Batas kelurahan"],["longsor","Kejadian longsor"],["banjir","Kejadian banjir"],["angin","Kejadian pohon tumbang/angin"]].forEach(function(l){LY[l[0]]=L.layerGroup().addTo(map);var b=E("button","fbtn on",l[1]);b.onclick=function(){var on=b.classList.toggle("on");on?LY[l[0]].addTo(map):map.removeLayer(LY[l[0]])};$("filters").appendChild(b)});
- map.on("click",function(e){if(!IM)return;var d=IN[IM],p=L.CRS.EPSG3857.project(e.latlng);
-  fetch(IB+d[0]+"/ImageServer/identify?geometry="+encodeURIComponent(JSON.stringify({x:p.x,y:p.y,spatialReference:{wkid:3857}}))+"&geometryType=esriGeometryPoint&returnGeometry=false&f=json").then(function(r){return r.json()}).then(function(j){var v=parseFloat(j.value),bx=E("div");
-   if(isNaN(v))bx.appendChild(E("div",0,"Tidak ada nilai zona bahaya di titik ini."));else{bx.appendChild(E("b",0,"Indeks bahaya "+d[2]+" InaRISK: "+v.toFixed(2).replace(".",",")));bx.appendChild(E("div",0,"Kelas: "+(v>=.67?"Tinggi":v>=.34?"Sedang":"Rendah")+" (pembagian kelas mengacu Perka BNPB 2/2012)"))}
-   bx.appendChild(E("small",0,"Resolusi sekitar 100 m, skala nasional. Cocokkan dengan legenda resmi InaRISK."));L.popup().setLatLng(e.latlng).setContent(bx).openOn(map)}).catch(function(){L.popup().setLatLng(e.latlng).setContent("Nilai zona tidak bisa diambil sekarang (koneksi atau layanan BNPB). Gunakan warna overlay dan legenda InaRISK.").openOn(map)})});
- var POLY=[],CTR=[-6.595,106.797];function ring(r,x,y){var c=false;for(var i=0,j=r.length-1;i<r.length;j=i++){if((r[i][1]>y)!=(r[j][1]>y)&&x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0])c=!c}return c}
- function ins(la,lo){return POLY.some(function(r){return ring(r,lo,la)})}
- function place(CEN,note){EVP.then(function(){var G={},n=0,fb=0,cnt={};EV.forEach(function(e){var k=nm(e[1]),c=CEN[k];if(k)cnt[k]=(cnt[k]||0)+1;if(!c){c=CTR;if(e[1])fb++}var key=k+"|"+e[2];(G[key]=G[key]||{c:c,j:e[2],k:e[1],l:[]}).l.push(e)});
-  Object.keys(KL).forEach(function(k){KL[k].ls.forEach(function(l){l.bindTooltip(KL[k].n+": "+(cnt[k]||0)+" kejadian tercatat",{sticky:true})})});
-  var off={longsor:[0,-.0007],banjir:[0,0],angin:[0,.0007]};
-  Object.keys(G).forEach(function(key){var g=G[key],m=L.circleMarker([g.c[0]+off[g.j][0],g.c[1]+off[g.j][1]],{radius:7+Math.min(g.l.length,5)*2,color:"#fff",weight:2,fillColor:JN[g.j][1],fillOpacity:.9,bubblingMouseEvents:false}),bx=E("div");
-   bx.appendChild(E("b",0,(g.k||"Bogor Tengah (kelurahan tidak disebut)")+" · "+JN[g.j][0]));g.l.forEach(function(e){var p=E("p",0,e[0]+": "+e[3]+" ");p.style.margin="6px 0";p.appendChild(L2(e[5],"["+e[4]+"]"));bx.appendChild(p)});
-   bx.appendChild(E("small",0,"Titik di pusat kelurahan, bukan lokasi persis kejadian."));m.bindPopup(bx,{maxWidth:300});m.addTo(LY[g.j]);n+=g.l.length});
-  st(n+" kejadian ditampilkan. Titik di pusat kelurahan (OpenStreetMap), bukan lokasi persis."+(fb?" "+fb+" kejadian memakai posisi tengah kecamatan karena pusat kelurahannya tidak ditemukan di OSM.":"")+(note||""))})}
- function ov(q){return fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q)}).then(function(r){if(!r.ok)throw 0;return r.json()})}
- irShow();
- fetch("https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&countrycodes=id&q="+encodeURIComponent("Bogor Tengah, Kota Bogor")).then(function(r){return r.json()}).then(function(rs){
-  var g=rs.filter(function(r){return r.geojson&&/Polygon/.test(r.geojson.type)&&r.class==="boundary"})[0];if(!g)throw 1;
-  var gj=L.geoJSON(g.geojson,{style:{color:"#12306b",weight:3,fillOpacity:0},interactive:false}).addTo(LY.batas);map.fitBounds(gj.getBounds());var b=gj.getBounds();CTR=[b.getCenter().lat,b.getCenter().lng];
-  POLY=g.geojson.type==="Polygon"?[g.geojson.coordinates[0]]:g.geojson.coordinates.map(function(p){return p[0]});
-  var bb=[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].join(",");
-  return ov('[out:json][timeout:40];rel["boundary"="administrative"]["admin_level"~"^[6-9]$"]["name"~"Babakan|Cibogor|Ciwaringin|Gudang|Kebon|Pabaton|Paledang|Panaragan|Sempur|Tegal"]('+bb+');out geom tags;').then(function(d){var C={};
-   d.elements.forEach(function(e){var pts=[],ws=[];(e.members||[]).forEach(function(m){if(m.type==="way"&&m.geometry&&m.role!=="inner"){ws.push(m.geometry.map(function(p){return[p.lat,p.lon]}));m.geometry.forEach(function(p){pts.push(p)})}});if(!pts.length)return;var la=0,lo=0;pts.forEach(function(p){la+=p.lat;lo+=p.lon});la/=pts.length;lo/=pts.length;var k=nm(e.tags.name);if(!ins(la,lo)||C[k])return;C[k]=[la,lo];KL[k]={n:e.tags.name,ls:ws.map(function(w){return L.polyline(w,{color:"#475569",weight:1.5,dashArray:"4 4"}).addTo(LY.kel)})}});place(C)},function(){place({}," Batas dan pusat kelurahan gagal dimuat.")})
- }).catch(function(){place({}," Batas kecamatan gagal dimuat (periksa internet).")})
-}else{$("map").style.display="none";$("mapst").textContent="Pustaka peta tidak termuat (butuh internet). Daftar kejadian tetap ada di bagian Potensi Bencana."}
+var LY={},mapReady=false;
+if(window.L){
+ var map=L.map("map").setView([-6.595,106.797],15);
+ map.createPane("zona");map.getPane("zona").style.zIndex=410;map.createPane("batas");map.getPane("batas").style.zIndex=650;
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(map);
+ var bounds=L.latLngBounds([[-6.615,106.778],[-6.575,106.817]]);
+ map.fitBounds(bounds);
+ LY.batas=L.layerGroup().addTo(map);
+ LY.long=L.layerGroup().addTo(map);
+ LY.banjir=L.layerGroup().addTo(map);
+ LY.angin=L.layerGroup().addTo(map);
+ function layerButton(id,label){var b=E("button","fbtn on",label);b.onclick=function(){var on=b.classList.toggle("on");if(on)LY[id].addTo(map);else map.removeLayer(LY[id])};$("filters").appendChild(b)}
+ layerButton("batas","Batas kecamatan");
+ layerButton("banjir","Zona indikatif banjir");
+ layerButton("long","Zona indikatif longsor");
+ layerButton("angin","Zona indikatif pohon tumbang/angin");
+ // Batas kecamatan Bogor Tengah sebagai garis GeoJSON. Dicoba berurutan dari beberapa sumber:
+ // 1) cache peramban, 2) OpenStreetMap (Nominatim), 3) Overpass, 4) layanan BNPB, 5) layer gambar BNPB.
+ var BATAS_STYLE={pane:"batas",color:"#12306b",weight:4,opacity:1,fill:false,lineJoin:"round",interactive:false};
+ var batasShown=false;
+ function drawBatas(gj,src){
+   if(batasShown)return true;
+   try{
+     var g=L.geoJSON(gj,{style:function(){return BATAS_STYLE},filter:function(f){var t=f.geometry&&f.geometry.type;return t==="Polygon"||t==="MultiPolygon"||t==="LineString"||t==="MultiLineString"}});
+     var bb=g.getBounds();
+     if(!bb.isValid())return false;
+     g.addTo(LY.batas);batasShown=true;
+     map.fitBounds(bb.pad(0.08));
+     st("Batas Kecamatan Bogor Tengah dimuat dari "+src+". Pilih zona untuk melihat sumber.");
+     return true;
+   }catch(e){return false}
+ }
+ function getJ(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+ function osmToGeo(j){
+   // Ubah hasil Overpass (out geom) menjadi MultiLineString dari sisi batas relasi.
+   var lines=[];
+   (j.elements||[]).forEach(function(el){
+     (el.members||[]).forEach(function(m){
+       if(m.type==="way"&&m.geometry&&m.role!=="inner"&&m.role!=="subarea")lines.push(m.geometry.map(function(p){return[p.lon,p.lat]}));
+     });
+   });
+   return lines.length?{type:"Feature",geometry:{type:"MultiLineString",coordinates:lines}}:null;
+ }
+ function loadBatas(){
+   var cache=null;
+   try{cache=JSON.parse(localStorage.getItem("batasBogorTengah")||"null")}catch(e){}
+   if(cache&&drawBatas(cache,"cache peramban (OpenStreetMap)"))return;
+   fetch("https://nominatim.openstreetmap.org/search?format=json&polygon_geojson=1&countrycodes=id&q="+encodeURIComponent("Bogor Tengah, Kota Bogor")).then(function(r){return r.json()})
+   .then(function(rs){
+     var g=rs.filter(function(r){return r.geojson&&/Polygon/.test(r.geojson.type)&&r.class==="boundary"})[0];
+     if(!g)throw 1;
+     var f={type:"Feature",geometry:g.geojson};
+     if(!drawBatas(f,"OpenStreetMap"))throw 0;
+     try{localStorage.setItem("batasBogorTengah",JSON.stringify(f))}catch(e){}
+   })
+   .catch(function(){
+     var q='[out:json][timeout:25];rel["boundary"="administrative"]["name"="Bogor Tengah"]["admin_level"~"^(6|7)$"];out geom;';
+     return fetch("https://overpass-api.de/api/interpreter",{method:"POST",body:"data="+encodeURIComponent(q)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+       var f=osmToGeo(j);if(!f||!drawBatas(f,"OpenStreetMap (Overpass)"))throw 0;
+       try{localStorage.setItem("batasBogorTengah",JSON.stringify(f))}catch(e){}
+     });
+   })
+   .catch(function(){
+     var u="https://gis.bnpb.go.id/server/rest/services/Basemap/batas_administrasi/MapServer/3/query?where="+encodeURIComponent("NAMA_KEC='Bogor Tengah'")+"&outFields=NAMA_KEC&outSR=4326&f=geojson";
+     return getJ(u).then(function(j){if(!drawBatas(j,"layanan administrasi BNPB"))throw 0});
+   })
+   .catch(function(){
+     if(L.esri&&L.esri.dynamicMapLayer){
+       var adminLayer=L.esri.dynamicMapLayer({url:"https://gis.bnpb.go.id/server/rest/services/Basemap/batas_administrasi/MapServer",layers:[3],layerDefs:{3:"NAMA_KEC='Bogor Tengah'"},opacity:1,useCors:false,pane:"batas"});
+       adminLayer.on("requesterror",function(){st("Batas kecamatan belum bisa dimuat dari OpenStreetMap maupun BNPB. Periksa koneksi internet lalu muat ulang halaman.")});
+       adminLayer.addTo(LY.batas);
+     }else{
+       st("Batas kecamatan belum bisa dimuat. Periksa koneksi internet lalu muat ulang halaman.");
+     }
+   });
+ }
+ loadBatas();
+ // Titik pusat kelurahan hanya dipakai sebagai referensi visual untuk zona luas, bukan batas resmi.
+ var CEN={
+  paledang:[-6.599111,106.797046],gudang:[-6.607154,106.799927],
+  babakanpasar:[-6.606082,106.803008],tegallega:[-6.597110,106.810436],
+  babakan:[-6.587867,106.805738],sempur:[-6.586761,106.798549],
+  pabaton:[-6.589405,106.794781],cibogor:[-6.585198,106.793066],
+  panaragan:[-6.596832,106.786482],kebonkalapa:[-6.592854,106.786265],
+  ciwaringin:[-6.583025,106.789533]
+ };
+ function zone(latlng,r,color,title,desc,source){
+  L.circle(latlng,{pane:"zona",radius:r,color:color,weight:2,opacity:.9,fillColor:color,fillOpacity:.28}).addTo(source)
+   .bindPopup('<b>'+title+'</b><br>'+desc+'<br><small>Zona indikatif, bukan batas persil atau penetapan resmi per rumah.</small>');
+ }
+ // Banjir: dokumen RKPD/KLHS Kota Bogor mencatat 75,1 ha kerentanan tinggi
+ // dan 326,38 ha kerentanan sedang di Bogor Tengah. Riwayat banjir lintasan tercatat di Tegallega.
+ zone(CEN.babakanpasar,330,"#1c6fd1","Indikasi kerawanan banjir – koridor Ciliwung","Dokumen RKPD Kota Bogor 2026 (mengutip KLHS RPJMD 2019–2024) mencatat 75,1 ha kerentanan banjir tinggi dan 326,38 ha sedang di Kecamatan Bogor Tengah. Zona ini menggambarkan koridor sungai secara indikatif, bukan batas resmi.",LY.banjir);
+ zone(CEN.sempur,300,"#1c6fd1","Indikasi kerawanan banjir – Sempur","Wilayah sekitar Ciliwung perlu mewaspadai kenaikan muka air saat hujan lebat. Poligon ini bersifat indikatif dan tidak menyatakan seluruh kelurahan rawan.",LY.banjir);
+ zone(CEN.tegallega,250,"#1c6fd1","Riwayat banjir lintasan – Tegallega","Banjir lintasan dilaporkan di Babakan Fakultas RT 03/RW 05, Kelurahan Tegallega, pada 27 Oktober 2025 (BPBD via detik). Zona menunjukkan area riwayat kejadian, bukan peta genangan resmi.",LY.banjir);
+ // Longsor: kajian IPB 2025 menyebut kerentanan tertinggi di Gudang dan Paledang.
+ // Badan Geologi mendokumentasikan gerakan tanah di Gang Barjo, Kebon Kalapa (12 Okt 2022).
+ zone(CEN.gudang,330,"#d62828","Indikasi kerentanan longsor – Gudang","Kajian IPB (2025) mengidentifikasi zona kerentanan tinggi terutama di Kelurahan Gudang dan Paledang.",LY.long);
+ zone(CEN.paledang,330,"#d62828","Indikasi kerentanan longsor – Paledang","Kajian IPB (2025) mengidentifikasi zona kerentanan tinggi terutama di Kelurahan Gudang dan Paledang.",LY.long);
+ zone([-6.5936333,106.7860639],190,"#b91c1c","Lokasi pemeriksaan gerakan tanah – Gang Barjo, Kebon Kalapa","Badan Geologi memeriksa gerakan tanah di Gang Barjo pada 12 Oktober 2022 dan menyebut potensi gerakan tanah menengah–tinggi di lokasi tersebut.",LY.long);
+ // Pohon tumbang/angin: area indikatif di sekitar lokasi kejadian yang diberitakan, bukan prakiraan cuaca.
+ zone(CEN.sempur,260,"#e87500","Riwayat pohon tumbang/angin – Sempur","Pohon tumbang dilaporkan di kawasan Lapangan Sempur (14 Januari 2026) dan beberapa titik Sempur/Lebak Kantin dalam laporan kejadian 2026.",LY.angin);
+ zone(CEN.paledang,250,"#e87500","Riwayat pohon tumbang/angin – Paledang","Pohon tumbang dilaporkan di Jalan Paledang serta sekitar SSA/Jalan Ir. H. Juanda.",LY.angin);
+ zone(CEN.babakan,240,"#e87500","Riwayat pohon tumbang/angin – Babakan","Pohon tumbang diberitakan di Jalan Cikuray dan kawasan Jalan Salak/Taman Kencana.",LY.angin);
+ zone(CEN.tegallega,230,"#e87500","Riwayat pohon tumbang/angin – Tegallega","Pohon tumbang di Jalan Cempaka dan kejadian atap rumah ambruk di wilayah Tegallega pernah diberitakan.",LY.angin);
+ zone(CEN.pabaton,210,"#e87500","Riwayat pohon tumbang/angin – Pabaton","Pohon tumbang diberitakan di Jalan Sawojajar pada 1 Oktober 2026.",LY.angin);
+ zone(CEN.cibogor,210,"#e87500","Riwayat pohon tumbang/angin – Cibogor","Pohon tumbang di sekitar Stasiun Bogor diberitakan pada November 2026.",LY.angin);
+ if(!batasShown)st("Zona banjir, longsor, dan pohon tumbang/angin dimuat. Memuat batas kecamatan...");
+}else{$("map").style.display="none";$ ("mapst").textContent="Pustaka peta tidak termuat (butuh internet)."}
 
 /* checklist skor +/- */
 var IT=[["p","Saya memiliki tas siaga bencana","Siapkan tas siaga: air, obat, senter, power bank, dokumen."],["p","Keluarga saya mengetahui jalur evakuasi","Rundingkan jalur evakuasi dan latihan bersama keluarga."],["p","Saya hafal nomor darurat (112, BPBD (0251) 7596006)","Simpan nomor darurat di ponsel dan tempel di rumah."],["p","Saya rutin memantau cuaca dari BMKG","Pantau prakiraan dan peringatan dini BMKG saat musim hujan."],["p","Keluarga saya memiliki titik kumpul darurat","Tentukan titik kumpul dan tanyakan titik evakuasi ke kelurahan."],["p","Saya mengetahui potensi bencana di lingkungan saya","Pelajari kartu Potensi Bencana dan InaRISK untuk lingkungan Anda."],["p","Saya tahu cara mematikan listrik dan gas","Pelajari letak MCB dan katup gas, ajari seluruh anggota keluarga."],["p","Saya ikut kerja bakti membersihkan saluran air","Ajak tetangga membersihkan selokan sebelum musim hujan."],
@@ -279,12 +365,22 @@ function up(){var wp=Math.max(1,+$("wp").value||10),wn=Math.max(1,+$("wn").value
  $("res").className="res "+k[0];$("pct").textContent=Math.round(pc)+"% (skor "+raw+" dari rentang "+mn+" s.d. "+mx+")";$("cat").textContent=k[1];$("pbar").style.width=pc+"%";$("pbar").style.background=pc>=70?"#2f9e44":pc>=40?"#d99100":"#d62828";
  $("cnt").textContent=np+" dari "+P+" kondisi siap terpenuhi · "+nn+" risiko/kekurangan ditemukan";var u=$("rec");u.innerHTML="";rec.slice(0,6).forEach(function(t){u.appendChild(E("li",0,t))});if(!rec.length)u.appendChild(E("li",0,"Pertahankan kesiapan dan ulangi checklist berkala."));sv()}
 $("wp").value=S.p;$("wn").value=S.n;$("wp").oninput=$("wn").oninput=up;
-IT.forEach(function(x,i){var l=E("label"),c=E("input");c.type="checkbox";c.checked=!!S.c[i];c.onchange=function(){S.c[i]=c.checked;up()};l.appendChild(c);l.appendChild(E("span",0,(x[0]==="p"?"✅ ":"⚠️ ")+x[1]));$("cl").appendChild(l)});
+IT.forEach(function(x,i){
+ var item=E("div","q"),question=E("div",0,x[1]),choices=E("div","yn");
+ question.style.fontWeight="600";item.appendChild(question);
+ ["Ya","Tidak"].forEach(function(answer){
+  var label=E("label","yn-option"),radio=E("input");radio.type="radio";radio.name="check-"+i;radio.value=answer;
+  radio.checked=(S.c[i]=== (answer==="Ya"));
+  radio.onchange=function(){S.c[i]=(answer==="Ya");up()};
+  label.appendChild(radio);label.appendChild(E("span",0,answer));choices.appendChild(label);
+ });
+ item.appendChild(choices);item.appendChild(E("small","src",x[2]));$("cl").appendChild(item);
+});
 $("reset").onclick=function(){S.c={};[].forEach.call($("cl").querySelectorAll("input"),function(c){c.checked=false});up()};up();
 
 /* kearifan lokal */
-[["Jaringan komunikasi kebencanaan",1,"BPBD Kota Bogor meneruskan informasi siaga sungai ke camat dan lurah lewat grup WhatsApp Bogor Tangguh Bencana, dan warga melaporkan kejadian ke grup kelurahan.","https://jabar.antaranews.com/berita/198441/bpbd-kota-bogor-ingatkan-warga-waspadai-meluapnya-sungai-ciliwung"],
-["Tanda-tanda alam","","Pengetahuan warga tentang tanda hujan, sungai naik, atau tanah labil: belum ada sumber lokal. Tanyakan ke warga lama dan tokoh RT/RW."],["Gotong royong saluran air","","Kerja bakti membersihkan selokan: belum ada dokumentasi khusus Bogor Tengah. Catat jadwal dan kelurahan yang menjalankannya."],["Peran tokoh masyarakat","","Peran RT/RW, lurah, dan tokoh dalam koordinasi saat bencana: perlu wawancara agar akurat."]].forEach(function(k){var c=E("div","card");c.appendChild(E("h3",0,k[0]));c.appendChild(E("span","st"+(k[1]?" ok":""),k[1]?"Terverifikasi":"Perlu digali"));c.appendChild(E("p",0,k[2]));if(k[3])c.appendChild(L2(k[3],"Sumber (Antara)"));$("kl").appendChild(c)});
+[["Gotong royong dan kerja bakti","umum","Gotong royong mencerminkan nilai kebersamaan dalam membersihkan saluran air, menjaga lingkungan, dan membantu warga terdampak bencana."],["Kentongan dan ronda kampung","umum","Kentongan dan ronda merupakan cara tradisional untuk menyebarkan informasi bahaya serta membangunkan warga ketika keadaan darurat."],["Pamali: menjaga sungai dan alam","umum","Nilai pamali mengingatkan masyarakat untuk menghormati dan menjaga alam, misalnya tidak membuang sampah ke sungai serta tidak merusak lingkungan bantaran."],["Musyawarah dan saling mengingatkan","umum","Musyawarah, menyampaikan kabar, dan saling mengingatkan antarwarga dapat mendukung koordinasi evakuasi serta bantuan saat bencana."]].forEach(function(k){var c=E("div","card");c.appendChild(E("h3",0,k[0]));c.appendChild(E("span","st", "Nilai dan praktik masyarakat"));c.appendChild(E("p",0,k[2]));$("kl").appendChild(c)});
+
 
 /* game */
 var GM={"Kuis":[["Hujan dengan curah harian di atas 150 mm masuk kategori apa menurut BMKG?",["Sedang","Lebat","Ekstrem"],2,"Kategori BMKG harian: lebat 50–100, sangat lebat 100–150, ekstrem di atas 150 mm."],["Nomor darurat nasional yang dapat dihubungi saat bencana?",["112","911","555"],0,"112 adalah nomor darurat nasional."],["Manakah tanda awal longsor?",["Retakan tanah di lereng dan air sumur keruh mendadak","Langit cerah dan angin tenang","Suhu naik sedikit"],0,"Retakan tanah, air keruh, dan pohon miring adalah tanda awal."],["Berapa kelurahan di Kecamatan Bogor Tengah?",["8","11","16"],1,"Ada 11 kelurahan (Perwali Kota Bogor 131/2019)."],["Tindakan paling efektif mengurangi genangan di lingkungan?",["Membuang sampah ke selokan","Membersihkan drainase rutin","Menutup selokan dengan semen"],1,"Drainase lancar mengurangi genangan."]],
@@ -300,23 +396,33 @@ Object.keys(GM).forEach(function(k){var b=E("button","fbtn",k);b.onclick=functio
 
 /* sumber */
 [["BPBD Kota Bogor","https://bpbd.kotabogor.go.id"],["Pemerintah Kota Bogor","https://kotabogor.go.id"],["BNPB","https://bnpb.go.id"],["InaRISK BNPB","https://inarisk.bnpb.go.id"],["BMKG","https://www.bmkg.go.id"],["MAGMA Indonesia (PVMBG)","https://magma.esdm.go.id"],["BPS Kota Bogor","https://bogorkota.bps.go.id"]].forEach(function(l){var li=E("li");li.appendChild(L2(l[1],l[0]));$("lk").appendChild(li)});
-[["Zona bahaya longsor dan banjir: layanan peta InaRISK BNPB","https://gis.bnpb.go.id/server/rest/services/inarisk"],["Prakiraan cuaca terbuka BMKG","https://data.bmkg.go.id/prakiraan-cuaca/"],["Dukcapil Kota Bogor: Data Agregat Penduduk Semester I 2025","https://adm-ppid.kotabogor.go.id/dokumen/1786507797_DATA-AGREGAT-PENDUDUK-SEMESTER-I-2025%20(1).pdf"],["Luas wilayah: Kota Bogor Dalam Angka 2024 (dikutip KLHS RPJMD 2025–2029)","https://eprints2.undip.ac.id/id/eprint/30689/3/BAB%20II.pdf"],["Daftar kelurahan: Perwali Kota Bogor 131/2019","https://peraturan.bpk.go.id/Download/126447/Perwal%20131%202019%20B.pdf"],["Kajian zona kerentanan longsor Bogor Tengah (IPB)","https://repository.ipb.ac.id/handle/123456789/163472"],["Kajian kekumuhan Bogor Tengah (IPB)","https://repository.ipb.ac.id/handle/123456789/147407"],["Antara: Ciliwung melintasi 13 kelurahan (historis)","https://jabar.antaranews.com/berita/198441/bpbd-kota-bogor-ingatkan-warga-waspadai-meluapnya-sungai-ciliwung"],["Berita kejadian 2026: IDN Times 22 Nov dan 29 Nov, KlikBogor 29 Nov, Radar Bogor 16 Nov, Pojok Bogor 1 Okt, detik 20 Apr, Bogor-Kita 16 Apr","https://news.detik.com/berita/d-8452354/17-titik-di-bogor-diterjang-longsor-dan-pohon-tumbang-akibat-hujan-deras"],["Kompas, 4 Mar 2025","https://regional.kompas.com/read/2025/03/04/100443378/banjir-dan-longsor-di-bogor-rusak-sejumlah-rumah?page=all"],["detik, 27 Okt 2025","https://news.detik.com/berita/d-8181186/tebing-di-bondongan-bogor-longsor-imbas-hujan-deras-12-rumah-terdampak"],["Pemkot Bogor via Antara (hunian sementara, Cibogor)","https://jabar.antaranews.com/berita/481935/pemkot-bogor-siapkan-hunian-sementara-untuk-korban-bencana-longsor"],["Kontak BPBD: surat resmi BPBD Kota Bogor","https://adm-ppid.kotabogor.go.id/dokumen/1786069599_iku%20bpbd.pdf"]].forEach(function(l){var li=E("li");li.appendChild(L2(l[1],l[0]));$("sr").appendChild(li)});
-/* ---------- cuaca: BMKG per kelurahan (lewat server.py), cadangan Open-Meteo ---------- */
+[["Zona bahaya longsor dan banjir: layanan peta InaRISK BNPB","https://gis.bnpb.go.id/server/rest/services/inarisk"],["Prakiraan cuaca terbuka BMKG","https://data.bmkg.go.id/prakiraan-cuaca/"],["Dukcapil Kota Bogor: Data Agregat Penduduk Semester I 2025","https://adm-ppid.kotabogor.go.id/dokumen/1786507797_DATA-AGREGAT-PENDUDUK-SEMESTER-I-2025%20(1).pdf"],["Luas wilayah: Kota Bogor Dalam Angka 2024 (dikutip KLHS RPJMD 2025–2029)","https://eprints2.undip.ac.id/id/eprint/30689/3/BAB%20II.pdf"],["Daftar kelurahan: Perwali Kota Bogor 131/2019","https://peraturan.bpk.go.id/Download/126447/Perwal%20131%202019%20B.pdf"],["Kajian zona kerentanan longsor Bogor Tengah (IPB)","https://repository.ipb.ac.id/handle/123456789/163472"],["Badan Geologi: pemeriksaan gerakan tanah Gang Barjo, Kebon Kalapa (3 Nov 2022)","https://geologi.esdm.go.id/media-center/laporan-pemeriksaan-bencana-gerakan-tanah-kec-bogor-tengah-kota-bogor-provinsi-jawa-barat"],["Peta batas administrasi kecamatan BNPB","https://gis.bnpb.go.id/server/rest/services/Basemap/batas_administrasi/MapServer/3"],["Kajian kekumuhan Bogor Tengah (IPB)","https://repository.ipb.ac.id/handle/123456789/147407"],["Antara: Ciliwung melintasi 13 kelurahan (historis)","https://jabar.antaranews.com/berita/198441/bpbd-kota-bogor-ingatkan-warga-waspadai-meluapnya-sungai-ciliwung"],["Berita kejadian 2026: IDN Times 22 Nov dan 29 Nov, KlikBogor 29 Nov, Radar Bogor 16 Nov, Pojok Bogor 1 Okt, detik 20 Apr, Bogor-Kita 16 Apr","https://news.detik.com/berita/d-8452354/17-titik-di-bogor-diterjang-longsor-dan-pohon-tumbang-akibat-hujan-deras"],["Kompas, 4 Mar 2025","https://regional.kompas.com/read/2025/03/04/100443378/banjir-dan-longsor-di-bogor-rusak-sejumlah-rumah?page=all"],["detik, 27 Okt 2025","https://news.detik.com/berita/d-8181186/tebing-di-bondongan-bogor-longsor-imbas-hujan-deras-12-rumah-terdampak"],["Pemkot Bogor via Antara (hunian sementara, Cibogor)","https://jabar.antaranews.com/berita/481935/pemkot-bogor-siapkan-hunian-sementara-untuk-korban-bencana-longsor"],["Kontak BPBD: surat resmi BPBD Kota Bogor","https://adm-ppid.kotabogor.go.id/dokumen/1786069599_iku%20bpbd.pdf"]].forEach(function(l){var li=E("li");li.appendChild(L2(l[1],l[0]));$("sr").appendChild(li)});
+/* ---------- cuaca: prakiraan BMKG per kelurahan ---------- */
 function rainCat(mm){if(mm>150)return"Ekstrem";if(mm>100)return"Sangat lebat";if(mm>50)return"Lebat";if(mm>20)return"Sedang";if(mm>=5)return"Ringan";return"Tidak berarti"}
 function dayName(s){return new Date(s+"T00:00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short"})}
 var BK=[["Gudang","32.71.03.1001"],["Paledang","32.71.03.1002"],["Pabaton","32.71.03.1003"],["Cibogor","32.71.03.1004"],["Babakan","32.71.03.1005"],["Sempur","32.71.03.1006"],["Tegallega","32.71.03.1007"],["Babakan Pasar","32.71.03.1008"],["Panaragan","32.71.03.1009"],["Ciwaringin","32.71.03.1010"],["Kebon Kalapa","32.71.03.1011"]];
 BK.forEach(function(k){var o=E("option",0,k[0]);o.value=k[1];if(k[0]==="Pabaton")o.selected=true;$("wxk").appendChild(o)});
+function wxLoading(){ $("wxlevel").className="wxlevel";$("wxbig").textContent="Memuat prakiraan…";$("wxtxt").textContent="Mengambil data BMKG untuk kelurahan yang dipilih.";$ ("wxdays").innerHTML="";$ ("wxsrc").textContent="Sumber data: BMKG."; }
+function wxError(message){$("wxlevel").className="wxlevel";$("wxbig").textContent="Prakiraan belum tersedia";$("wxtxt").textContent=message;$("wxdays").innerHTML="";$ ("wxsrc").textContent="Tidak ada data pengganti. Sumber yang digunakan hanya BMKG.";$ ("wxupdated").textContent="Waktu akses: "+new Date().toLocaleString("id-ID");}
 function wxRender(D,src){var worst=0,gust=0,days=$("wxdays");days.innerHTML="";
- D.forEach(function(d){worst=Math.max(worst,d.mm);gust=Math.max(gust,d.g);var el=E("div","day");el.appendChild(E("b",0,dayName(d.t)));el.appendChild(E("div","v",d.mm.toFixed(0)+" mm"));el.appendChild(E("small",0,"Hujan: "+rainCat(d.mm)));el.appendChild(E("small",0,d.gl+" "+d.g.toFixed(0)+" km/jam"));days.appendChild(el)});
- var cls="lv-ok",t="Relatif aman",m="Tidak ada indikasi hujan lebat dalam 3 hari ke depan pada prakiraan. Tetap pantau BMKG.";
- if(worst>50||gust>=60){cls="lv-d";t="Waspada tinggi";m="Prakiraan menunjukkan hujan lebat atau angin kuat. Siapkan jalur evakuasi, periksa pohon dan atap, hindari lereng dan bantaran sungai."}
- else if(worst>20||gust>=40){cls="lv-w";t="Waspada";m="Hujan sedang hingga lebat atau angin cukup kencang mungkin terjadi. Pastikan drainase lancar dan perlengkapan darurat siap."}
- $("wxlevel").className="wxlevel "+cls;$("wxbig").textContent=t;$("wxtxt").textContent=m;$("wxsrc").textContent=src}
-function wxOM(why){fetch("https://api.open-meteo.com/v1/forecast?latitude=-6.595&longitude=106.797&daily=precipitation_sum,wind_gusts_10m_max&timezone=Asia%2FBangkok&forecast_days=3").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var D=j.daily;wxRender(D.time.map(function(t,i){return{t:t,mm:D.precipitation_sum[i]||0,g:D.wind_gusts_10m_max[i]||0,gl:"Hembusan angin maks."}}),"Sumber: model Open-Meteo (titik acuan perkiraan di Bogor Tengah), bukan data BMKG."+(why?" "+why:""))}).catch(function(){$("wxbig").textContent="Tidak tersedia";$("wxtxt").textContent="Tidak bisa mengambil prakiraan (perlu internet). Cek BMKG langsung.";$("wxdays").innerHTML=""})}
-function wxBMKG(){var k=$("wxk").value,n0=$("wxk").selectedOptions[0].textContent;$("wxbig").textContent="Memuat…";
- fetch("/api/bmkg?adm4="+k).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var by={},ord=[];j.data[0].cuaca.forEach(function(d){d.forEach(function(p){var t=String(p.local_datetime||"").slice(0,10);if(!t)return;if(!by[t]){by[t]={t:t,mm:0,g:0,gl:"Kecepatan angin maks."};ord.push(t)}by[t].mm+=+p.tp||0;by[t].g=Math.max(by[t].g,+p.ws||0)})});if(!ord.length)throw 0;
-  var lk=j.lokasi||j.data[0].lokasi||{};wxRender(ord.slice(0,3).map(function(t){return by[t]}),"Sumber: BMKG (prakiraan cuaca terbuka, total hujan dijumlah dari prakiraan per 3 jam). Lokasi menurut BMKG: "+(lk.desa||"?")+", "+(lk.kecamatan||"?")+"."+(nm(lk.desa)===nm(n0)?"":" Nama ini berbeda dari pilihan Anda, kode wilayah mungkin keliru."))}).catch(function(){wxOM("BMKG tidak tersedia (jalankan lewat server.py dengan internet), memakai Open-Meteo.")})}
-$("wxk").onchange=wxBMKG;wxBMKG();
+ D.forEach(function(d){worst=Math.max(worst,d.mm);gust=Math.max(gust,d.g);var el=E("div","day");el.appendChild(E("b",0,dayName(d.t)));el.appendChild(E("div","v",d.mm.toFixed(1)+" mm"));el.appendChild(E("small",0,"Prakiraan hujan: "+rainCat(d.mm)));el.appendChild(E("small",0,"Kecepatan angin maks. "+d.g.toFixed(1)+" km/jam"));days.appendChild(el)});
+ var cls="lv-ok",t="Relatif aman",m="Prakiraan BMKG tidak menunjukkan hujan lebat pada periode yang ditampilkan. Ini bukan jaminan bebas bencana; tetap ikuti peringatan resmi.",
+  label="Prakiraan BMKG";
+ if(worst>50||gust>=60){cls="lv-d";t="Waspada tinggi";m="Prakiraan menunjukkan hujan lebat atau angin kuat. Siapkan jalur evakuasi, periksa pohon dan atap, serta hindari lereng dan bantaran sungai."}
+ else if(worst>20||gust>=40){cls="lv-w";t="Waspada";m="Prakiraan menunjukkan potensi hujan sedang hingga lebat atau angin cukup kencang. Pastikan drainase lancar dan perlengkapan darurat siap."}
+ $("wxlevel").className="wxlevel "+cls;$("wxbig").textContent=t;$("wxtxt").textContent=m;$("wxsrc").textContent=src;$("wxupdated").textContent="Waktu data diakses dari BMKG: "+new Date().toLocaleString("id-ID")+". Waktu ini adalah waktu pengambilan data oleh website, bukan waktu penerbitan model BMKG."}
+function wxBMKG(){var k=$("wxk").value,n0=$("wxk").selectedOptions[0].textContent,btn=$("wxrefresh");btn.disabled=true;btn.textContent="Memuat…";wxLoading();
+ fetch("/api/bmkg?adm4="+encodeURIComponent(k),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Server cuaca mengembalikan status "+r.status+".");return r.json()}).then(function(j){
+  if(!j||!Array.isArray(j.data)||!j.data[0]||!Array.isArray(j.data[0].cuaca))throw new Error("Format respons BMKG tidak sesuai atau data kelurahan tidak tersedia.");
+  var by={},ord=[];j.data[0].cuaca.forEach(function(d){if(!Array.isArray(d))return;d.forEach(function(p){var t=String(p.local_datetime||"").slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(t))return;if(!by[t]){by[t]={t:t,mm:0,g:0};ord.push(t)}by[t].mm+=Number(p.tp)||0;by[t].g=Math.max(by[t].g,Number(p.ws)||0)})});
+  if(!ord.length)throw new Error("BMKG belum mengirimkan rincian prakiraan untuk kelurahan ini.");
+  var lk=j.lokasi||j.data[0].lokasi||{},desa=lk.desa||lk.desa_kelurahan||"",kec=lk.kecamatan||"";
+  var same=desa&&nm(desa)===nm(n0);var source="Sumber: BMKG · "+n0+" (kode ADM4 "+k+"). Total hujan dihitung dari akumulasi nilai prakiraan per 3 jam.";
+  if(desa||kec)source+=" Lokasi pada respons BMKG: "+(desa||"nama desa tidak dicantumkan")+(kec?", "+kec:"")+".";
+  if(desa&&!same)source+=" PERHATIAN: nama desa pada respons BMKG berbeda dari pilihan. Periksa pemetaan kode ADM4.";
+  wxRender(ord.slice(0,3).map(function(t){return by[t]}),source);
+ }).catch(function(err){wxError((err&&err.message?err.message:"Terjadi kesalahan saat mengambil data BMKG.")+" Pastikan website dijalankan melalui server.py yang memiliki endpoint /api/bmkg dan koneksi internet. Coba perbarui kembali beberapa saat lagi.")}).finally(function(){btn.disabled=false;btn.textContent="↻ Perbarui prakiraan"})}
+$("wxk").onchange=wxBMKG;$("wxrefresh").onclick=wxBMKG;wxBMKG();
 /* nav aktif */
 var links=[].slice.call(document.querySelectorAll("nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
 window.addEventListener("scroll",function(){var y=window.scrollY+120,c=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)c=i});links.forEach(function(a,i){a.classList.toggle("on",i===c)})},{passive:true});
