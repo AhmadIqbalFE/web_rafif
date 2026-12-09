@@ -411,6 +411,7 @@ function wxRender(D,src){var worst=0,gust=0,days=$("wxdays");days.innerHTML="";
  if(worst>50||gust>=60){cls="lv-d";t="Waspada tinggi";m="Prakiraan menunjukkan hujan lebat atau angin kuat. Siapkan jalur evakuasi, periksa pohon dan atap, serta hindari lereng dan bantaran sungai."}
  else if(worst>20||gust>=40){cls="lv-w";t="Waspada";m="Prakiraan menunjukkan potensi hujan sedang hingga lebat atau angin cukup kencang. Pastikan drainase lancar dan perlengkapan darurat siap."}
  $("wxlevel").className="wxlevel "+cls;$("wxbig").textContent=t;$("wxtxt").textContent=m;$("wxsrc").textContent=src;$("wxupdated").textContent="Waktu data diakses dari BMKG: "+new Date().toLocaleString("id-ID")+". Waktu ini adalah waktu pengambilan data oleh website, bukan waktu penerbitan model BMKG."}
+function nm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function wxBMKG(){var k=$("wxk").value,n0=$("wxk").selectedOptions[0].textContent,btn=$("wxrefresh");btn.disabled=true;btn.textContent="Memuat…";wxLoading();
  fetch("/api/bmkg?adm4="+encodeURIComponent(k),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("Server cuaca mengembalikan status "+r.status+".");return r.json()}).then(function(j){
   if(!j||!Array.isArray(j.data)||!j.data[0]||!Array.isArray(j.data[0].cuaca))throw new Error("Format respons BMKG tidak sesuai atau data kelurahan tidak tersedia.");
@@ -421,7 +422,7 @@ function wxBMKG(){var k=$("wxk").value,n0=$("wxk").selectedOptions[0].textConten
   if(desa||kec)source+=" Lokasi pada respons BMKG: "+(desa||"nama desa tidak dicantumkan")+(kec?", "+kec:"")+".";
   if(desa&&!same)source+=" PERHATIAN: nama desa pada respons BMKG berbeda dari pilihan. Periksa pemetaan kode ADM4.";
   wxRender(ord.slice(0,3).map(function(t){return by[t]}),source);
- }).catch(function(err){wxError((err&&err.message?err.message:"Terjadi kesalahan saat mengambil data BMKG.")+" Pastikan website dijalankan melalui server.py yang memiliki endpoint /api/bmkg dan koneksi internet. Coba perbarui kembali beberapa saat lagi.")}).finally(function(){btn.disabled=false;btn.textContent="↻ Perbarui prakiraan"})}
+ }).catch(function(err){wxError((err&&err.message?err.message:"Terjadi kesalahan saat mengambil data BMKG.")+((err instanceof TypeError||/status \d+/.test(err&&err.message||""))?" Pastikan website dijalankan melalui server.py yang memiliki endpoint /api/bmkg dan koneksi internet. Coba perbarui kembali beberapa saat lagi.":""))}).finally(function(){btn.disabled=false;btn.textContent="↻ Perbarui prakiraan"})}
 $("wxk").onchange=wxBMKG;$("wxrefresh").onclick=wxBMKG;wxBMKG();
 /* nav aktif */
 var links=[].slice.call(document.querySelectorAll("nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"))});
